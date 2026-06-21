@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>炭火焼鳥 鶏一</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#c0392b;--dark:#1a0e0a;--warm:#f5ece4;--gold:#c8860a;
+  --ink:#1a1a1a;--surface:#faf5f0;--card:#fff;--border:#e0d0c0;--muted:#6a5a4e;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--surface);color:var(--ink)}
+nav{background:var(--dark);color:#fff;padding:0 2rem;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.nav-logo{font-family:'Noto Serif JP',serif;font-size:1.05rem;letter-spacing:.06em;color:#fff;display:flex;align-items:center;gap:.5rem}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.82rem;letter-spacing:.04em;transition:color .15s}
+.nav-links a:hover{color:#fff}
+.hero{position:relative;height:56.25vw;max-height:90vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a0e0a 0%,#3d1a0a 40%,#1a0e0a 100%);display:flex;align-items:center;justify-content:center}
+.hero-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hero-cell{overflow:hidden}
+.hero-cell .cell-inner{width:100%;height:100%;background:#2a1206;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.25}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,14,10,.5) 0%,rgba(26,14,10,.85) 100%)}
+.hero-text{position:absolute;bottom:0;left:0;right:0;padding:3rem 3rem 3.5rem;z-index:2}
+.hero-eye{font-size:.72rem;letter-spacing:.3em;color:var(--gold);font-weight:700;margin-bottom:.6rem}
+.hero-name{font-family:'Noto Serif JP',serif;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:700;color:#fff;letter-spacing:.06em;margin-bottom:.5rem;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero-catch{font-size:clamp(.85rem,2vw,1.1rem);color:rgba(255,255,255,.8);letter-spacing:.06em;margin-bottom:1.2rem}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.hero-tag{background:rgba(200,134,10,.2);border:1px solid rgba(200,134,10,.5);color:var(--gold);font-size:.72rem;padding:4px 12px;border-radius:20px;letter-spacing:.04em}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-btn{display:inline-block;background:var(--red);color:#fff;padding:.75rem 2rem;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:background .15s}
+.hero-btn:hover{background:#a02820}
+.hero-btn-sub{display:inline-block;background:transparent;color:#fff;padding:.75rem 2rem;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:2px;transition:all .15s}
+.hero-btn-sub:hover{background:rgba(255,255,255,.1)}
+.info-strip{background:var(--dark);color:#fff;padding:1rem 2rem}
+.info-strip .container{max-width:1000px;margin:0 auto;display:flex;gap:2.5rem;flex-wrap:wrap}
+.info-item .ilbl{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:.2rem}
+.info-item .ival{font-size:.9rem;font-weight:500}
+.container{max-width:1000px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 2rem}
+.sec-head{text-align:center;margin-bottom:3rem}
+.sec-eye{display:block;font-size:.7rem;letter-spacing:.25em;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:var(--dark);display:block;margin-bottom:.2rem}
+.sec-div{width:36px;height:2px;background:var(--gold);margin:.8rem auto}
+.bg-warm{background:var(--warm)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-msg{background:#fff;border-left:4px solid var(--gold);padding:1.4rem;font-size:.9rem;line-height:2.1;color:var(--muted);margin-bottom:1.5rem}
+.str-card{background:#fff;border-top:2px solid var(--red);border-radius:2px;padding:1.5rem;box-shadow:0 2px 12px rgba(192,57,43,.07)}
+.str-card h3{font-size:.93rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.str-card p{font-size:.83rem;color:var(--muted);line-height:1.8}
+.info-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.info-tbl td{padding:.7rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+.info-tbl td:first-child{width:80px;font-weight:700;color:var(--dark)}
+.hours-table{width:100%;border-collapse:collapse;font-size:.88rem;max-width:380px;margin:0 auto}
+.hours-table td{padding:.6rem .8rem;border-bottom:1px solid var(--border)}
+.hours-table td:first-child{font-weight:700;color:var(--dark);width:60px}
+.menu-card{background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 2px 16px rgba(26,14,10,.08)}
+.menu-img{height:160px;background:linear-gradient(135deg,#2a1206,#5a2a10);display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.15)}
+.menu-body{padding:1.2rem}
+.menu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;flex-wrap:wrap;gap:.4rem}
+.menu-cat{font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.06em}
+.menu-price{font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:700;color:var(--red)}
+.menu-body h3{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.menu-body p{font-size:.84rem;color:var(--muted);line-height:1.8}
+.course-card{background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 2px 16px rgba(26,14,10,.08)}
+.course-body{padding:1.5rem}
+.course-price-wrap{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.4rem}
+.course-price{font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:700;color:var(--red)}
+.course-time{font-size:.8rem;color:var(--muted)}
+.course-body h3{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.course-body p{font-size:.84rem;color:var(--muted);line-height:1.8}
+.course-include{display:inline-block;background:#fde8e0;color:var(--red);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:.5rem}
+.staff-card{background:#fff;border-radius:2px;padding:1.8rem;text-align:center;box-shadow:0 2px 16px rgba(26,14,10,.07)}
+.staff-avatar{width:80px;height:80px;background:linear-gradient(135deg,#3d1a0a,#c0392b);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;color:rgba(255,255,255,.3)}
+.staff-role{font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:.3rem}
+.staff-name{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.6rem}
+.staff-bio{font-size:.84rem;color:var(--muted);line-height:1.9}
+.bl-item{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}
+.bl-date{font-size:.8rem;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+.bl-title{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:.5rem}
+.bl-body{font-size:.88rem;color:var(--muted);line-height:1.9}
+.rec-box{background:var(--dark);color:#fff;border-radius:2px;padding:3rem;max-width:680px;margin:0 auto;text-align:center}
+.rec-title{font-family:'Noto Serif JP',serif;font-size:1.5rem;color:var(--gold);margin-bottom:1rem}
+.cmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.cmt{background:#fff;border-top:3px solid var(--red);border-radius:2px;padding:1.4rem;text-align:center;box-shadow:0 2px 12px rgba(192,57,43,.07)}
+.cmt-icon{font-size:1.8rem;margin-bottom:.5rem}
+.cmt-lbl{font-size:.8rem;font-weight:700;color:var(--dark);margin-bottom:.2rem}
+.cmt-val{font-size:1rem;font-weight:700}
+form{display:flex;flex-direction:column;gap:.9rem;max-width:640px;margin:0 auto}
+form input,form textarea,form select{padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:2px;font-size:.9rem;font-family:inherit;background:var(--warm);color:var(--ink)}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--red)}
+form textarea{min-height:120px;resize:vertical}
+.form-btn{background:var(--red);color:#fff;border:none;padding:.95rem;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.06em;transition:background .15s;border-radius:2px}
+.form-btn:hover{background:#a02820}
+footer{background:var(--dark);color:rgba(255,255,255,.6);padding:4rem 2rem;text-align:center;border-top:1px solid rgba(200,134,10,.3)}
+.ft-name{font-family:'Noto Serif JP',serif;font-size:1.2rem;color:#fff;letter-spacing:.08em;margin-bottom:1.2rem}
+footer p{font-size:.8rem;margin:.25rem 0}
+.ft-copy{margin-top:2rem;font-size:.72rem;opacity:.35}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:768px){
+  .about-grid,.cmt-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:3.5rem 1.2rem}
+  .hero-text{padding:2rem 1.5rem 2.5rem}
+}
+
+/* ===== スマホ対応 by YUSHIRO STUDIO ===== */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all .25s;}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;flex-direction:column;padding:1rem 1.5rem 1.5rem;}
+.nav-mobile.open{display:flex;}
+.nav-mobile a{padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+nav{padding:0 1rem!important;}
+.nav-links{display:none!important;}
+.nav-toggle{display:flex!important;}
+.hero,.about-grid,.template-intro,.contact-inner,[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+.grid3,.grid4,.reasons-grid,.plans-grid,.works-grid,.templates-grid,.str-grid,.menu-grid,.case-grid{grid-template-columns:1fr!important;}
+.flow-steps{grid-template-columns:1fr 1fr!important;}
+.flow-steps::before{display:none!important;}
+.step-card{flex-direction:column!important;gap:1rem!important;}
+h1,.hero-title,.hero-catch,.sec-ja{font-size:clamp(1.4rem,5vw,2.2rem)!important;}
+h2,.plan-name{font-size:clamp(1rem,4vw,1.4rem)!important;}
+section{padding:3rem 1.2rem!important;}
+.hero-wood-panel,.hero-left{padding:3rem 1.2rem!important;}
+.hero-right{padding:2.5rem 1.2rem!important;}
+.contact-form-wrap,[class*="form-wrap"]{padding:1.5rem!important;}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+input,textarea,select{font-size:16px!important;}
+}
+@media(max-width:600px){
+.flow-steps{grid-template-columns:1fr!important;}
+}
+
+
+.ys-nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;
+padding:6px;background:none;border:none;z-index:1001;}
+.ys-nav-toggle span{display:block;width:22px;height:2px;
+background:currentColor;border-radius:2px;transition:all .25s;}
+.ys-nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ys-nav-toggle.open span:nth-child(2){opacity:0;}
+.ys-nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.ys-nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;
+background:rgba(250,246,240,.98);z-index:999;flex-direction:column;
+padding:1rem 1.5rem 1.5rem;border-bottom:2px solid rgba(0,0,0,.1);}
+.ys-nav-mobile.open{display:flex;}
+.ys-nav-mobile a{padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.08);
+font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+  .ys-nav-toggle{display:flex!important;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🍽 炭火焼鳥 鶏一</div>
+  <div class="nav-links">
+    <a href="#about">お店について</a>
+    <a href="#menu">メニュー</a>
+    <a href="#course">コース・宴会</a>
+    <a href="#staff">シェフ紹介</a>
+    <a href="#blog">お知らせ</a>
+    <a href="#contact">ご予約・お問い合わせ</a>
+  </div>
+
+  <button class="ys-nav-toggle" id="ysNavToggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+</nav>
+<div class="ys-nav-mobile" id="ysNavMobile">
+  <a href="#about" onclick="ysCloseMenu()">お店について</a>
+  <a href="#menu" onclick="ysCloseMenu()">メニュー</a>
+  <a href="#course" onclick="ysCloseMenu()">コース・宴会</a>
+  <a href="#staff" onclick="ysCloseMenu()">シェフ紹介</a>
+  <a href="#blog" onclick="ysCloseMenu()">お知らせ</a>
+  <a href="#contact" onclick="ysCloseMenu()">ご予約・お問い合わせ</a>
+</div>
+
+
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid">
+      <div class="hero-cell"><div class="cell-inner">🍗</div></div>
+      <div class="hero-cell"><div class="cell-inner">🔥</div></div>
+      <div class="hero-cell"><div class="cell-inner">🍺</div></div>
+      <div class="hero-cell"><div class="cell-inner">🍢</div></div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <p class="hero-eye">CHARCOAL GRILLED YAKITORI</p>
+    <h1 class="hero-name">炭火焼鳥 鶏一</h1>
+    <p class="hero-catch">素材にこだわる、本物の味。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🍺 居酒屋</span>
+      <span class="hero-tag">🍗 焼鳥</span>
+      <span class="hero-tag">🎉 宴会・貸切</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="hero-btn">お問い合わせ</a>
+      <a href="#menu" class="hero-btn-sub">メニューを見る</a>
+    </div>
+  </div>
+</div>
+
+<div class="info-strip">
+  <div class="container">
+    <div class="info-item">
+      <div class="ilbl">📞 TEL</div>
+      <div class="ival">0144-XX-XXXX</div>
+    </div>
+    <div class="info-item">
+      <div class="ilbl">📍 アクセス</div>
+      <div class="ival">JR苫小牧駅 徒歩5分</div>
+    </div>
+    <div class="info-item">
+      <div class="ilbl">💺 座席数</div>
+      <div class="ival">40席</div>
+    </div>
+    <div class="info-item">
+      <div class="ilbl">🚗 駐車場</div>
+      <div class="ival">駐車場10台（無料）</div>
+    </div>
+  </div>
+</div>
+
+<div>
+
+<section id="about" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">ABOUT</span>
+    <span class="sec-title">お店について</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div>
+      <div class="about-msg">北海道の新鮮な食材を使い、炭火でじっくり焼き上げる本格焼鳥をご提供しています。地元の常連さんからカップルのデート、会社の宴会まで幅広くご利用いただいています。</div>
+      <div class="grid3" style="margin-top:1.2rem">
+        <div class="str-card"><h3>地元食材使用</h3><p>北海道産の厳選素材のみを使用。産地直送で鮮度抜群です。</p></div>
+        <div class="str-card"><h3>個室あり</h3><p>プライベートな空間で特別な時間を。ご予約はお早めに。</p></div>
+        <div class="str-card"><h3>予約可</h3><p>お電話またはお問い合わせフォームからご予約を承ります。</p></div>
+      </div>
+    </div>
+    <div>
+      <table class="info-tbl" style="margin-bottom:2rem">
+        <tr><td>店名</td><td>炭火焼鳥 鶏一</td></tr>
+        <tr><td>開業</td><td>2015年4月</td></tr>
+        <tr><td>オーナー</td><td>山田 太郎</td></tr>
+        <tr><td>住所</td><td>北海道苫小牧市○○1-2-3</td></tr>
+        <tr><td>電話</td><td><a href="tel:0144XXXXXXXX" style="color:var(--red);font-weight:700">0144-XX-XXXX</a></td></tr>
+        <tr><td>座席</td><td>40席</td></tr>
+        <tr><td>駐車場</td><td>駐車場10台（無料）</td></tr>
+      </table>
+      <h3 style="font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)">🕐 営業時間</h3>
+      <table class="hours-table">
+        <tbody>
+          <tr><td>月曜</td><td>17:00 〜 23:00</td></tr>
+          <tr><td>火曜</td><td>17:00 〜 23:00</td></tr>
+          <tr><td>水曜</td><td>17:00 〜 23:00</td></tr>
+          <tr><td>木曜</td><td>17:00 〜 23:00</td></tr>
+          <tr><td>金曜</td><td>17:00 〜 24:00</td></tr>
+          <tr><td>土曜</td><td>17:00 〜 24:00</td></tr>
+          <tr><td>日曜</td><td style="color:#aaa;font-style:italic">定休日 / Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="menu">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">MENU</span>
+    <span class="sec-title">メニュー</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="grid3 reveal">
+    <div class="menu-card">
+      <div class="menu-img">🍗</div>
+      <div class="menu-body">
+        <div class="menu-top">
+          <span class="menu-cat">焼鳥</span>
+          <span class="menu-price">¥1,200</span>
+        </div>
+        <h3>おまかせ焼鳥盛り合わせ</h3>
+        <p>当日仕入れの厳選鶏を5種盛り合わせ。タレと塩でどうぞ。</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🐔</div>
+      <div class="menu-body">
+        <div class="menu-top">
+          <span class="menu-cat">一品料理</span>
+          <span class="menu-price">¥880</span>
+        </div>
+        <h3>とり刺身</h3>
+        <p>新鮮な地鶏を薄切りにした自慢の一品。わさびと醤油で。</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍲</div>
+      <div class="menu-body">
+        <div class="menu-top">
+          <span class="menu-cat">一品料理</span>
+          <span class="menu-price">¥680</span>
+        </div>
+        <h3>特製もつ煮込み</h3>
+        <p>じっくり煮込んだ柔らかもつ。〆の一杯にも最適。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="course" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">COURSE &amp; PARTY</span>
+    <span class="sec-title">コース・宴会プラン</span>
+    <div class="sec-div"></div>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:.5rem">※2名様〜ご予約承ります。詳細はお気軽にお問い合わせください。</p>
+  </div>
+  <div class="grid3 reveal">
+    <div class="course-card">
+      <div class="course-body">
+        <div class="course-price-wrap">
+          <span class="course-price">¥3,500</span>
+          <span class="course-time">2時間</span>
+        </div>
+        <h3>スタンダードコース</h3>
+        <span class="course-include">飲み放題付き</span>
+        <p>焼鳥10種・サラダ・〆飯など全8品。2名様から承ります。</p>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-body">
+        <div class="course-price-wrap">
+          <span class="course-price">¥5,000</span>
+          <span class="course-time">2時間30分</span>
+        </div>
+        <h3>プレミアムコース</h3>
+        <span class="course-include">プレミアム飲み放題付き</span>
+        <p>希少部位含む焼鳥12種・前菜・デザートなど全10品。特別な日に。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="staff">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">CHEF &amp; STAFF</span>
+    <span class="sec-title">シェフ・スタッフ紹介</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="grid3 reveal">
+    <div class="staff-card">
+      <div class="staff-avatar">👨‍🍳</div>
+      <div class="staff-role">OWNER CHEF</div>
+      <div class="staff-name">山田 太郎</div>
+      <p class="staff-bio">調理師免許取得後、札幌の老舗料亭で10年修業。地元の食材にこだわり「素材の味を活かす」をモットーに毎日厨房に立っています。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="blog" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">NEWS &amp; BLOG</span>
+    <span class="sec-title">お知らせ・ブログ</span>
+    <div class="sec-div"></div>
+  </div>
+  <div style="max-width:800px;margin:0 auto">
+    <div class="bl-item reveal">
+      <div class="bl-date">2024.06.01</div>
+      <div class="bl-title">【新メニュー】夏限定！冷やしとりわさが登場🌿</div>
+      <p class="bl-body">暑い夏にぴったりの新メニューが登場しました。新鮮な鶏肉をさっぱりとしたわさびドレッシングで。数量限定ですのでお早めに！</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">RECRUIT</span>
+    <span class="sec-title">採用情報</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="rec-box reveal">
+    <p class="rec-title">👨‍🍳 スタッフ募集</p>
+    <p style="opacity:.8;line-height:1.9;margin-bottom:1.5rem">ホールスタッフ・キッチンスタッフ募集中。経験不問・シフト制。詳細はお問い合わせください。</p>
+    <a href="#contact" style="display:inline-block;background:var(--gold);color:#fff;padding:.85rem 2.5rem;font-weight:700;letter-spacing:.06em;border-radius:2px">応募・詳細はこちら →</a>
+  </div>
+</div>
+</section>
+
+<section id="contact" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">RESERVATION &amp; CONTACT</span>
+    <span class="sec-title">ご予約・お問い合わせ</span>
+    <div class="sec-div"></div>
+  </div>
+  <div style="max-width:680px;margin:0 auto">
+    <div class="cmt-grid reveal">
+      <div class="cmt">
+        <div class="cmt-icon">📞</div>
+        <div class="cmt-lbl">お電話</div>
+        <div class="cmt-val">0144-XX-XXXX</div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-icon">✉️</div>
+        <div class="cmt-lbl">メールフォーム</div>
+        <div class="cmt-val" style="font-size:.85rem;color:var(--muted)">下記フォームよりどうぞ</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form onsubmit="alert('ご予約・お問い合わせありがとうございます。確認後ご連絡いたします。');return false;">
+        <input type="text" name="お名前" placeholder="お名前 *" required>
+        <input type="tel" name="電話番号" placeholder="電話番号 *" required>
+        <input type="email" name="メールアドレス" placeholder="メールアドレス">
+        <input type="date" name="ご希望日">
+        <select name="来店人数">
+          <option value="">来店人数</option>
+          <option>1〜2名</option>
+          <option>3〜5名</option>
+          <option>6〜10名</option>
+          <option>11〜20名</option>
+          <option>21名以上</option>
+        </select>
+        <select name="種別">
+          <option value="">--- ご用件 ---</option>
+          <option>席のご予約</option>
+          <option>コース・宴会のご相談</option>
+          <option>テイクアウトのご注文</option>
+          <option>採用応募</option>
+          <option>その他</option>
+        </select>
+        <textarea name="ご要望" placeholder="ご要望・アレルギーなどがあればお書きください"></textarea>
+        <button type="submit" class="form-btn">送信する</button>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<footer>
+  <div class="ft-name">🍽 炭火焼鳥 鶏一</div>
+  <p>北海道苫小牧市○○1-2-3</p>
+  <p>TEL: 0144-XX-XXXX</p>
+  <div class="ft-copy">&copy; 2026 炭火焼鳥 鶏一 All Rights Reserved.</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById("ysNavToggle");
+  var m=document.getElementById("ysNavMobile");
+  if(!t||!m) return;
+  t.addEventListener("click",function(){
+    t.classList.toggle("open");
+    m.classList.toggle("open");
+  });
+  window.ysCloseMenu=function(){
+    t.classList.remove("open");
+    m.classList.remove("open");
+  };
+})();
+</script>
+</body>
+</html>
